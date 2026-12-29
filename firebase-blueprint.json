@@ -1,0 +1,138 @@
+{
+  "entities": {
+    "UserProgress": {
+      "title": "UserProgress",
+      "description": "Private owner-only cloud backup for a player's Water Sort progress and settings.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document ID.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Player chosen display name.",
+          "maxLength": 40
+        },
+        "currentLevel": {
+          "type": "integer",
+          "description": "Active level number between 1 and 500."
+        },
+        "maxUnlockedLevel": {
+          "type": "integer",
+          "description": "Highest unlocked level between 1 and 500."
+        },
+        "totalStars": {
+          "type": "integer",
+          "description": "Total earned stars (0 to 1500)."
+        },
+        "levelsCompleted": {
+          "type": "integer",
+          "description": "Total distinct levels completed (0 to 500)."
+        },
+        "dailyStreak": {
+          "type": "integer",
+          "description": "Consecutive daily challenges completed."
+        },
+        "hintsRemaining": {
+          "type": "integer",
+          "description": "Available hints count."
+        },
+        "totalWins": {
+          "type": "integer",
+          "description": "Cumulative wins count."
+        },
+        "bestScore": {
+          "type": "integer",
+          "description": "Computed overall score capped against tampering."
+        },
+        "language": {
+          "type": "string",
+          "enum": ["en", "bn"]
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "displayName",
+        "currentLevel",
+        "maxUnlockedLevel",
+        "totalStars",
+        "levelsCompleted",
+        "dailyStreak",
+        "hintsRemaining",
+        "totalWins",
+        "bestScore",
+        "language",
+        "updatedAt"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public non-PII global leaderboard ranking record with strict anti-cheat bounds.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID matching document ID.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Public display name without email or PII.",
+          "maxLength": 40
+        },
+        "totalStars": {
+          "type": "integer",
+          "description": "Total stars (must be <= levelsCompleted * 3)."
+        },
+        "levelsCompleted": {
+          "type": "integer",
+          "description": "Levels completed (0 to 500)."
+        },
+        "dailyStreak": {
+          "type": "integer",
+          "description": "Active daily streak (0 to 3650)."
+        },
+        "bestScore": {
+          "type": "integer",
+          "description": "Bounded player score."
+        },
+        "updatedAtMs": {
+          "type": "integer",
+          "description": "Client display timestamp in ms."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "totalStars",
+        "levelsCompleted",
+        "dailyStreak",
+        "bestScore",
+        "updatedAtMs",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProgress" },
+      "description": "Private player progress backup accessible solely by its owner."
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Public non-PII leaderboard entries writable solely by the matching authenticated user with strict anti-tamper bounds."
+    }
+  }
+}

@@ -1,0 +1,190 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', 'Noto Sans Bengali', system-ui, sans-serif;
+    --font-body: 'Plus Jakarta Sans', 'Noto Sans Bengali', system-ui, sans-serif;
+    --bg-canvas: #060d1f;
+    --bg-surface: rgba(14, 26, 51, 0.78);
+    --bg-surface-strong: rgba(19, 34, 66, 0.92);
+    --border-hairline: rgba(148, 163, 184, 0.16);
+  }
+
+  html,
+  body {
+    background-color: var(--bg-canvas);
+    color: #f1f5f9;
+    font-family: var(--font-body);
+    min-height: 100dvh;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.glass-panel {
+  background: var(--bg-surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-hairline);
+}
+
+.glass-button {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease, border-color 150ms ease;
+}
+
+.glass-button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.11);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.glass-button:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.primary-cta {
+  background: linear-gradient(135deg, #22d3ee 0%, #6366f1 55%, #8b5cf6 100%);
+  box-shadow: 0 10px 28px -8px rgba(34, 211, 238, 0.45), 0 4px 14px -4px rgba(139, 92, 246, 0.4);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), filter 150ms ease;
+}
+
+.primary-cta:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.primary-cta:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.bg-navy-mesh {
+  background-color: #060d1f;
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(124, 58, 237, 0.22) 0%, transparent 42%),
+    radial-gradient(circle at 88% 18%, rgba(34, 211, 238, 0.16) 0%, transparent 38%),
+    radial-gradient(circle at 50% 92%, rgba(79, 70, 229, 0.18) 0%, transparent 48%);
+}
+
+@keyframes tubeShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px) rotate(-2deg); }
+  40% { transform: translateX(6px) rotate(2deg); }
+  60% { transform: translateX(-4px) rotate(-1deg); }
+  80% { transform: translateX(4px) rotate(1deg); }
+}
+
+.animate-tube-shake {
+  animation: tubeShake 320ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+@keyframes hintPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.95), 0 0 22px rgba(34, 211, 238, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.9), 0 0 32px rgba(168, 85, 247, 0.6);
+  }
+}
+
+.animate-hint-glow {
+  animation: hintPulse 1.1s ease-in-out infinite;
+}
+
+@keyframes bubbleRise {
+  0% { transform: translateY(0) scale(0.7); opacity: 0; }
+  20% { opacity: 0.55; }
+  100% { transform: translateY(-28px) scale(1.1); opacity: 0; }
+}
+
+.animate-bubble {
+  animation: bubbleRise 2.4s ease-in infinite;
+}
+
+@keyframes liquidShimmer {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(220%); }
+}
+
+.animate-shimmer {
+  animation: liquidShimmer 1.8s ease-in-out infinite;
+}
+
+@keyframes popIn {
+  0% { opacity: 0; transform: scale(0.92) translateY(8px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.animate-pop-in {
+  animation: popIn 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes starPop {
+  0% { opacity: 0; transform: scale(0.4) rotate(-18deg); }
+  70% { opacity: 1; transform: scale(1.16) rotate(4deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+.animate-star-pop {
+  animation: starPop 380ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pourStreamFlow {
+  0% { opacity: 0; stroke-dashoffset: 140; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { opacity: 0; stroke-dashoffset: 0; }
+}
+
+.animate-pour-stream {
+  animation: pourStreamFlow 420ms ease-in-out forwards;
+}
+
+@keyframes confettiDrop {
+  0% { transform: translateY(-16px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(220px) rotate(360deg); opacity: 0; }
+}
+
+.animate-confetti {
+  animation: confettiDrop 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-tube-shake,
+  .animate-hint-glow,
+  .animate-bubble,
+  .animate-shimmer,
+  .animate-pop-in,
+  .animate-star-pop,
+  .animate-pour-stream,
+  .animate-confetti {
+    animation: none !important;
+  }
+}
+
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 9999px;
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
